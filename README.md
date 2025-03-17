@@ -63,7 +63,44 @@ I derived: b
 by modus ponens
 => #{(if a b) (not (not (if a b))) a (and (not (not (if a b))) a) b}
 ```
+## Hint:
+you can start with the implementation the not-elimination function which takes a not expression 
+as an argument, and returns a singleton set containing the result of 
+not-elimination if the elimination rule applies, otherwise return the
+empty set.
 
+```clojure
+(not-elimination '(not x))
+=> #{}
+(not-elimination '(not (not a)))
+=> #{a}
+(not-elimination '(not (not (and a b))))
+=> #{(and a b)}
+(not-elimination '(not (not (not (not c)))))
+=> #{(not (not c))}
+```
+
+Similar for and-elimination
+
+```clojure
+(and-elimination '(and x y))
+=> #{x y}
+(and-elimination '(and (not x) (not y)))
+=> #{(not x) (not y)}
+(and-elimination '(and  x (not y)))
+=> #{x  (not y)}
+```
+Functions modus-pollens and modus-tollens will take  two arguments: 
+a proposition, and a set of known facts (propositions)
+```clojure
+(modus-ponens '(if x y) #{x})
+=> #{y}
+
+```
+```clojure
+(modus-tollens '(if x y) #{(not y)})
+=> #{(not x)}
+```
 
 ## Suggested Development Environment:
 
