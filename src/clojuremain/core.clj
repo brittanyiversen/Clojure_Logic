@@ -46,10 +46,9 @@
 
 (defn fwd-infer [prop kb]
   (let [kb (conj kb prop)
-        new-facts (reduce (fn [acc fact]
-                            (reduce conj acc (elim-step fact kb)))
-                          #{} kb)]
+        new-facts (reduce (fn [acc fact] (reduce conj acc (elim-step fact kb))) #{} kb)]
     (if (every? kb new-facts)
       kb
       (fwd-infer prop (reduce conj kb new-facts))))
   )
+
